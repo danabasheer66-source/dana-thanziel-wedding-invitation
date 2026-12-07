@@ -387,17 +387,17 @@
             z-index: 4;
             width: 88%;
             height: 100%;
-            padding: clamp(50px, 6.8%, 64px) 10px clamp(66px, 8.8%, 84px);
+            padding: clamp(54px, 7.2%, 68px) 12px clamp(84px, 11.2%, 104px);
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
+            justify-content: space-evenly;
             color: var(--ink-black);
         }
 
         /* =====================================================================
-6. PAGE 3 CONTENT STYLES — ENLARGED TYPOGRAPHY & IMAGES
+6. PAGE 3 CONTENT STYLES — EVEN MOBILE SPACING INSIDE PLAQUE
            ===================================================================== */
         .bismillah-slot {
             width: 100%;
@@ -405,13 +405,12 @@
             flex-direction: column;
             align-items: center;
             gap: 2px;
-            margin-top: 0;
         }
 
         .bismillah-image {
             width: 100%;
-            max-width: 196px;
-            max-height: 98px;
+            max-width: 192px;
+            max-height: 92px;
             object-fit: contain;
             mix-blend-mode: multiply;
             filter: contrast(1.08);
@@ -429,9 +428,9 @@
 
         .bismillah-line-one {
             font-family: var(--font-serif);
-            font-size: clamp(0.68rem, 2.35vw, 0.76rem);
+            font-size: clamp(0.66rem, 2.25vw, 0.75rem);
             font-weight: 500;
-            letter-spacing: 0.13em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             line-height: 1.24;
             color: rgba(122, 85, 42, 0.92);
@@ -439,9 +438,9 @@
 
         .bismillah-line-two {
             font-family: var(--font-serif);
-            font-size: clamp(0.64rem, 2.2vw, 0.72rem);
+            font-size: clamp(0.62rem, 2.1vw, 0.7rem);
             font-weight: 500;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.11em;
             text-transform: uppercase;
             line-height: 1.26;
             color: rgba(122, 85, 42, 0.85);
@@ -450,16 +449,14 @@
         .plaque-invitation-copy {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(0.84rem, 2.95vw, 0.94rem);
+            font-size: clamp(0.8rem, 2.75vw, 0.92rem);
             line-height: 1.28;
             color: var(--ink-black);
             width: 100%;
-            margin-top: -54px;
         }
 
         .plaque-invitation-line {
             display: block;
-            white-space: nowrap;
         }
 
         .couple-block {
@@ -468,7 +465,6 @@
             flex-direction: column;
             align-items: center;
             gap: 2px;
-            margin-top: -42px;
         }
 
         .person-group {
@@ -480,7 +476,7 @@
 
         .person-name-script {
             font-family: var(--font-script);
-            font-size: clamp(2.45rem, 9.2vw, 3.25rem);
+            font-size: clamp(2.35rem, 8.8vw, 3.15rem);
             line-height: 1.02;
             padding: 0 4px;
             color: var(--ink-black);
@@ -490,14 +486,14 @@
             font-family: var(--font-serif);
             font-style: italic;
             font-weight: 400;
-            font-size: clamp(0.98rem, 3.55vw, 1.1rem);
+            font-size: clamp(0.92rem, 3.3vw, 1.05rem);
             line-height: 1.24;
             color: var(--gold-deep);
         }
 
         .zone-amp {
             font-family: var(--font-script);
-            font-size: clamp(1.65rem, 6.2vw, 1.98rem);
+            font-size: clamp(1.55rem, 5.8vw, 1.88rem);
             line-height: 1;
             padding: 1px 4px;
             color: var(--gold-deep);
@@ -508,8 +504,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
-            margin-top: -64px;
+            gap: 4px;
         }
 
         .date-image-slot {
@@ -521,8 +516,8 @@
 
         .date-badge-image {
             width: 100%;
-            max-width: 316px;
-            max-height: 104px;
+            max-width: 304px;
+            max-height: 96px;
             object-fit: contain;
             mix-blend-mode: multiply;
             filter: contrast(1.06);
@@ -535,13 +530,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: -6px;
+            margin-top: 2px;
         }
 
         .inshallah-image {
             width: 100%;
-            max-width: 126px;
-            max-height: 46px;
+            max-width: 122px;
+            max-height: 44px;
             object-fit: contain;
             mix-blend-mode: multiply;
             filter: contrast(1.08);
@@ -555,14 +550,13 @@
             flex-direction: column;
             align-items: center;
             gap: 2px;
-            margin-top: 8px;
-            margin-bottom: 2px;
+            margin-top: 4px;
         }
 
         .joyful-hearts-eyebrow {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(0.86rem, 3.1vw, 0.98rem);
+            font-size: clamp(0.84rem, 3vw, 0.96rem);
             letter-spacing: 0.04em;
             line-height: 1.2;
             color: var(--ink-black);
@@ -571,7 +565,7 @@
         .joyful-hearts-names {
             font-family: var(--font-serif);
             font-style: normal;
-            font-size: clamp(0.95rem, 3.4vw, 1.08rem);
+            font-size: clamp(0.92rem, 3.25vw, 1.04rem);
             font-weight: 400;
             letter-spacing: 0.06em;
             line-height: 1.22;
