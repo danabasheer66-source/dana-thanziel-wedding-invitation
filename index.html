@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -338,7 +339,7 @@
             min-height: 100dvh;
             margin: 0 auto;
             overflow: hidden;
-            padding: 16px 12px 20px;
+            padding: 12px 10px 16px;
             background:
                 radial-gradient(ellipse at 50% 45%, rgba(138, 26, 50, 0.45) 0%, rgba(86, 12, 28, 0.75) 58%, rgba(38, 4, 12, 0.96) 100%),
                 linear-gradient(160deg, #5C1021 0%, #380611 55%, #220309 100%);
@@ -365,7 +366,7 @@
             position: relative;
             width: 100%;
             max-width: 420px;
-            min-height: min(92dvh, 820px);
+            height: min(95dvh, 850px);
             margin: 0 auto;
             display: flex;
             align-items: stretch;
@@ -385,32 +386,32 @@
         .baroque-plaque-content {
             position: relative;
             z-index: 4;
-            width: 86%;
-            padding: 64px 12px 104px;
+            width: 88%;
+            height: 100%;
+            padding: clamp(54px, 7.2%, 68px) 12px clamp(84px, 11.2%, 104px);
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            gap: 18px;
+            justify-content: space-evenly;
             color: var(--ink-black);
         }
 
         /* =====================================================================
-6. PAGE 3 CONTENT STYLES — CLEAN, WELL-ALIGNED MOBILE LAYOUT
+6. PAGE 3 CONTENT STYLES — EVEN MOBILE SPACING INSIDE PLAQUE
            ===================================================================== */
         .bismillah-slot {
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 2px;
         }
 
         .bismillah-image {
             width: 100%;
-            max-width: 188px;
-            max-height: 86px;
+            max-width: 192px;
+            max-height: 92px;
             object-fit: contain;
             mix-blend-mode: multiply;
             filter: contrast(1.08);
@@ -428,32 +429,31 @@
 
         .bismillah-line-one {
             font-family: var(--font-serif);
-            font-size: clamp(0.68rem, 2.3vw, 0.76rem);
+            font-size: clamp(0.66rem, 2.25vw, 0.75rem);
             font-weight: 500;
-            letter-spacing: 0.13em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            line-height: 1.25;
+            line-height: 1.24;
             color: rgba(122, 85, 42, 0.92);
         }
 
         .bismillah-line-two {
             font-family: var(--font-serif);
-            font-size: clamp(0.64rem, 2.15vw, 0.72rem);
+            font-size: clamp(0.62rem, 2.1vw, 0.7rem);
             font-weight: 500;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.11em;
             text-transform: uppercase;
-            line-height: 1.25;
+            line-height: 1.26;
             color: rgba(122, 85, 42, 0.85);
         }
 
         .plaque-invitation-copy {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(0.84rem, 2.9vw, 0.96rem);
-            line-height: 1.32;
+            font-size: clamp(0.8rem, 2.75vw, 0.92rem);
+            line-height: 1.28;
             color: var(--ink-black);
             width: 100%;
-            max-width: 320px;
         }
 
         .plaque-invitation-line {
@@ -465,20 +465,20 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 2px;
         }
 
         .person-group {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
+            gap: 1px;
         }
 
         .person-name-script {
             font-family: var(--font-script);
-            font-size: clamp(2.4rem, 9vw, 3.2rem);
-            line-height: 1.05;
+            font-size: clamp(2.35rem, 8.8vw, 3.15rem);
+            line-height: 1.02;
             padding: 0 4px;
             color: var(--ink-black);
         }
@@ -487,16 +487,16 @@
             font-family: var(--font-serif);
             font-style: italic;
             font-weight: 400;
-            font-size: clamp(0.92rem, 3.25vw, 1.04rem);
-            line-height: 1.25;
+            font-size: clamp(0.92rem, 3.3vw, 1.05rem);
+            line-height: 1.24;
             color: var(--gold-deep);
         }
 
         .zone-amp {
             font-family: var(--font-script);
-            font-size: clamp(1.55rem, 5.8vw, 1.85rem);
-            line-height: 1.05;
-            padding: 0 4px;
+            font-size: clamp(1.55rem, 5.8vw, 1.88rem);
+            line-height: 1;
+            padding: 1px 4px;
             color: var(--gold-deep);
         }
 
@@ -505,7 +505,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 4px;
         }
 
         .date-image-slot {
@@ -517,8 +517,8 @@
 
         .date-badge-image {
             width: 100%;
-            max-width: 292px;
-            max-height: 88px;
+            max-width: 304px;
+            max-height: 96px;
             object-fit: contain;
             mix-blend-mode: multiply;
             filter: contrast(1.06);
@@ -531,12 +531,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            margin-top: 2px;
         }
 
         .inshallah-image {
             width: 100%;
-            max-width: 120px;
-            max-height: 42px;
+            max-width: 122px;
+            max-height: 44px;
             object-fit: contain;
             mix-blend-mode: multiply;
             filter: contrast(1.08);
@@ -550,25 +551,25 @@
             flex-direction: column;
             align-items: center;
             gap: 2px;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .joyful-hearts-eyebrow {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(0.84rem, 2.95vw, 0.96rem);
+            font-size: clamp(0.84rem, 3vw, 0.96rem);
             letter-spacing: 0.04em;
-            line-height: 1.22;
+            line-height: 1.2;
             color: var(--ink-black);
         }
 
         .joyful-hearts-names {
             font-family: var(--font-serif);
             font-style: normal;
-            font-size: clamp(0.92rem, 3.2vw, 1.04rem);
+            font-size: clamp(0.92rem, 3.25vw, 1.04rem);
             font-weight: 400;
             letter-spacing: 0.06em;
-            line-height: 1.24;
+            line-height: 1.22;
             color: var(--gold-deep);
         }
 
@@ -647,4 +648,761 @@
             margin-bottom: 12px;
             padding-bottom: 10px;
             border-bottom: 1px solid rgba(200, 157, 84, 0.48);
-  
+        }
+
+        .calendar-weekdays span {
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #5C0F20;
+        }
+
+        .calendar-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            row-gap: 8px;
+            column-gap: 2px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .cal-day {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #5C0F20;
+            position: relative;
+        }
+
+        .cal-day.is-empty {
+            visibility: hidden;
+        }
+
+        .cal-day.is-sunday {
+            color: #5C0F20;
+            font-weight: 500;
+        }
+
+        .cal-day.is-wedding-day {
+            width: 44px;
+            height: 44px;
+            color: #FAF4E6;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .wedding-heart-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            filter: drop-shadow(0 3px 6px rgba(72, 9, 23, 0.32));
+            animation: gentleHeartPulse 2.4s ease-in-out infinite;
+        }
+
+        .cal-day.is-wedding-day span {
+            position: relative;
+            z-index: 2;
+            transform: translateY(-2px);
+        }
+
+        @keyframes gentleHeartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+
+        .countdown-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 4px;
+        }
+
+        .countdown-label {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(1.18rem, 4.3vw, 1.38rem);
+            color: #FAF4E6;
+            letter-spacing: 0.02em;
+        }
+
+        .countdown-timer-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .cd-unit-box {
+            min-width: 66px;
+            padding: 11px 6px 10px;
+            border-radius: 14px;
+            background: rgba(74, 11, 25, 0.85);
+            border: 1.5px solid #D8AD60;
+            box-shadow: 0 8px 18px rgba(15, 1, 5, 0.38);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .cd-number {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 500;
+            line-height: 1;
+            color: #FAF4E6;
+            letter-spacing: 0.04em;
+        }
+
+        .cd-unit-text {
+            font-family: var(--font-sans);
+            font-size: 7.5px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #F3E5C8;
+        }
+
+        .cd-colon {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 500;
+            color: #D8AD60;
+            transform: translateY(-2px);
+        }
+
+        .cal-footer-note {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1.08rem, 3.9vw, 1.24rem);
+            letter-spacing: 0.03em;
+            color: #D8AD60;
+            margin-top: 4px;
+        }
+
+        /* =====================================================================
+8. PAGE 5 — VENUE & TIME (IVORY CARDS ON ROYAL MAROON SURFACE)
+           ===================================================================== */
+        .venue-page-stage {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            min-height: min(92dvh, 800px);
+            padding: 36px 16px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .venue-page-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .venue-page-eyebrow {
+            font-family: var(--font-sans);
+            font-size: clamp(1.05rem, 4.2vw, 1.28rem);
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold-champagne);
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+        }
+
+        .venue-blocks-wrap {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin: auto 0;
+            padding: 10px 0;
+        }
+
+        .venue-block {
+            position: relative;
+            width: 100%;
+            padding: 20px 16px 18px;
+            border-radius: 20px;
+            background: linear-gradient(155deg, #FBF2E3 0%, #F2E4CC 55%, #E7D4B5 100%);
+            border: 1.5px solid #C89D54;
+            box-shadow:
+                inset 0 0 0 3px rgba(251, 242, 227, 0.55),
+                inset 0 0 0 4px rgba(155, 113, 44, 0.35),
+                0 14px 28px rgba(12, 2, 5, 0.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .venue-kind-label {
+            font-family: var(--font-sans);
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-deep);
+        }
+
+        .venue-name {
+            font-family: var(--font-serif);
+            font-size: clamp(1.34rem, 5.1vw, 1.58rem);
+            font-weight: 600;
+            line-height: 1.22;
+            color: var(--maroon-royal);
+        }
+
+        .venue-place-small {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            color: var(--ink-muted);
+        }
+
+        .venue-time-text {
+            font-family: var(--font-sans);
+            font-style: normal;
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: var(--ink-black);
+            margin-top: 4px;
+        }
+
+        .venue-map-btn {
+            margin-top: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 22px;
+            border-radius: 9999px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #6E182C 0%, #440B18 100%);
+            border: 1px solid var(--gold-champagne);
+            color: var(--ivory-50);
+            font-family: var(--font-sans);
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            box-shadow: 0 6px 14px rgba(58, 8, 20, 0.28);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .venue-map-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.94;
+        }
+
+        .venue-divider-gold {
+            width: 96px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(226, 190, 121, 0.55), transparent);
+        }
+
+        .venue-page-footer {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.98rem;
+            color: rgba(232, 199, 132, 0.92);
+        }
+    </style>
+</head>
+<body class="is-locked">
+
+    <!-- =====================================================================
+1. PAGE 1 — WAX SEAL COVER PICTURE
+         ===================================================================== -->
+    <div id="envelope-stage">
+        <div class="cover-photo-stage" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Tap wax seal to open wedding invitation">
+            <img
+                class="cover-letter-img"
+                src="image/cover.png"
+                alt="D & T Wedding Invitation Cover"
+            />
+            <button
+                type="button"
+                class="wax-seal-hotspot"
+                onclick="event.stopPropagation(); openEnvelope();"
+                aria-label="Open invitation"
+            ></button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2, 3, 4 & 5. FULL SCROLLING MOBILE FLOW
+         ===================================================================== -->
+    <main id="invitation-scroll-flow">
+
+        <!-- PAGE 2 — PORTRAIT MOBILE CARD + ONE-BY-ONE LETTER WRITING -->
+        <section id="second-page" aria-label="Wedding Intro Page">
+            <div class="second-page-mobile-card">
+                <img
+                    class="second-page-bg"
+                    src="image/second-bg.jpg"
+                    alt="Wedding Background"
+                />
+                <div class="second-page-scrim"></div>
+
+                <div class="letter-writing-stage">
+                    <div class="top-married-zone">
+                        <div id="line-1" class="line-married-top"></div>
+                    </div>
+
+                    <div class="center-couple-zone">
+                        <div id="line-2" class="line-name-script"></div>
+                        <div id="line-3" class="line-amp-script"></div>
+                        <div id="line-4" class="line-name-script"></div>
+                        <div id="line-5" class="date-below-dana"></div>
+                    </div>
+
+                    <button type="button" class="scroll-next-hint" onclick="scrollToSection('third-page')">
+                        Scroll Down ↓
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3 — BALANCED BAROQUE PLAQUE -->
+        <section id="third-page" aria-label="Wedding Reveal Card">
+            <div class="burgundy-card-surface">
+                <div class="card-hairline-border"></div>
+
+                <div class="baroque-plaque-stage">
+                    <svg class="baroque-frame-svg" viewBox="0 0 454 730" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="champagnePlaqueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FBF2E3" />
+                                <stop offset="50%" stop-color="#F2E4CC" />
+                                <stop offset="100%" stop-color="#E5D1B1" />
+                            </linearGradient>
+                            <linearGradient id="baroqueGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F7E5C4" />
+                                <stop offset="35%" stop-color="#D5B078" />
+                                <stop offset="70%" stop-color="#A87E45" />
+                                <stop offset="100%" stop-color="#EED4A6" />
+                            </linearGradient>
+                        </defs>
+
+                        <path d="M 46,84
+                                 C 46,48 86,44 112,54
+                                 C 138,18 182,16 227,36
+                                 C 272,16 316,18 342,54
+                                 C 368,44 408,48 408,84
+                                 C 434,102 436,144 422,180
+                                 L 422,550
+                                 C 436,586 434,628 408,646
+                                 C 386,682 342,692 300,680
+                                 C 268,712 186,712 154,680
+                                 C 112,692 68,682 46,646
+                                 C 20,628 18,586 32,550
+                                 L 32,180
+                                 C 18,144 20,102 46,84 Z"
+                              fill="url(#baroqueGoldRim)" stroke="#8B6432" stroke-width="1.6"/>
+
+                        <path d="M 58,96
+                                 C 58,66 92,62 118,70
+                                 C 144,40 184,38 227,56
+                                 C 270,38 310,40 336,70
+                                 C 362,62 396,66 396,96
+                                 C 418,112 420,148 408,182
+                                 L 408,548
+                                 C 420,582 418,618 396,634
+                                 C 374,664 334,672 296,662
+                                 C 264,688 190,688 158,662
+                                 C 120,672 80,664 58,634
+                                 C 36,618 34,582 46,548
+                                 L 46,182
+                                 C 34,148 36,112 58,96 Z"
+                              fill="url(#champagnePlaqueGrad)" stroke="#9A7240" stroke-width="1.2"/>
+
+                        <path d="M 186,34 Q 206,12 227,30 Q 248,12 268,34 Q 248,30 227,42 Q 206,30 186,34 Z"
+                              fill="#F3DFBC" stroke="#8B6432" stroke-width="1.1"/>
+                        <circle cx="227" cy="14" r="4" fill="#F3DFBC" stroke="#8B6432" stroke-width="1"/>
+
+                        <path d="M 162,688 Q 194,666 227,684 Q 260,666 292,688 Q 260,704 227,692 Q 194,704 162,688 Z"
+                              fill="#EBD2A8" stroke="#8B6432" stroke-width="1.1"/>
+                    </svg>
+
+                    <div class="baroque-plaque-content">
+                        <div class="bismillah-slot">
+                            <img
+                                class="bismillah-image"
+                                src="image/bismillah.png"
+                                alt="Bismillah ir-Rahman ir-Rahim"
+                            />
+
+                            <div class="bismillah-english-wrap">
+                                <p class="bismillah-line-one">IN THE NAME OF ALLAH,</p>
+                                <p class="bismillah-line-two">THE MOST GRACIOUS, THE MOST MERCIFUL</p>
+                            </div>
+                        </div>
+
+                        <p class="plaque-invitation-copy">
+                            <span class="plaque-invitation-line">With the blessings of Allah and the love and prayers of our</span>
+                            <span class="plaque-invitation-line">families, we request the honour of your presence at the</span>
+                            <span class="plaque-invitation-line">wedding ceremony of</span>
+                        </p>
+
+                        <div class="couple-block">
+                            <div class="person-group">
+                                <div class="person-name-script">Thanziel</div>
+                                <p class="parentage-line">Son of Mr. Naushad &amp; Mrs. Shehanaz</p>
+                            </div>
+
+                            <div class="zone-amp">&amp;</div>
+
+                            <div class="person-group">
+                                <div class="person-name-script">Dana</div>
+                                <p class="parentage-line">Daughter of Mr. Basheer &amp; Mrs. Nazeema</p>
+                            </div>
+                        </div>
+
+                        <div class="date-and-blessing-group">
+                            <div class="date-image-slot">
+                                <img
+                                    class="date-badge-image"
+                                    src="image/date.png"
+                                    alt="Wedding Date"
+                                />
+                            </div>
+
+                            <div class="inshallah-image-slot">
+                                <img
+                                    class="inshallah-image"
+                                    src="image/inshallah.png"
+                                    alt="Inshallah"
+                                />
+                            </div>
+
+                            <div class="joyful-hearts-wrap">
+                                <span class="joyful-hearts-eyebrow">With Joyful Hearts</span>
+                                <span class="joyful-hearts-names">Ayra, Arzu &amp; Aeizah</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4 — ROYAL MAROON & GOLD THEME: JANUARY 2027 CALENDAR + COUNTDOWN -->
+        <section id="fourth-page" aria-label="Save the Date Calendar and Countdown">
+            <div class="burgundy-card-surface fourth-page-surface">
+                <div class="fourth-page-stage">
+                    <div class="cal-header-group">
+                        <span class="cal-eyebrow">Save The Date</span>
+                        <h2 class="cal-month-title">January</h2>
+                        <span class="cal-year-sub">2027</span>
+                    </div>
+
+                    <!-- January 2027 Calendar (Jan 1 is Friday) -->
+                    <div class="calendar-card-box" aria-label="January 2027 Calendar">
+                        <div class="calendar-weekdays">
+                            <span>Sun</span>
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                        </div>
+
+                        <div class="calendar-days-grid">
+                            <div class="cal-day is-empty"></div>
+                            <div class="cal-day is-empty"></div>
+                            <div class="cal-day is-empty"></div>
+                            <div class="cal-day is-empty"></div>
+                            <div class="cal-day is-empty"></div>
+                            <div class="cal-day">1</div>
+                            <div class="cal-day">2</div>
+
+                            <div class="cal-day is-sunday">3</div>
+                            <div class="cal-day">4</div>
+                            <div class="cal-day">5</div>
+                            <div class="cal-day">6</div>
+                            <div class="cal-day">7</div>
+                            <div class="cal-day">8</div>
+                            <div class="cal-day">9</div>
+
+                            <div class="cal-day is-sunday">10</div>
+                            <div class="cal-day">11</div>
+                            <div class="cal-day">12</div>
+                            <div class="cal-day">13</div>
+                            <div class="cal-day">14</div>
+                            <div class="cal-day">15</div>
+                            <div class="cal-day">16</div>
+
+                            <div class="cal-day is-sunday">17</div>
+                            <div class="cal-day">18</div>
+                            <div class="cal-day">19</div>
+                            <div class="cal-day">20</div>
+                            <div class="cal-day">21</div>
+                            <div class="cal-day">22</div>
+                            <div class="cal-day">23</div>
+
+                            <!-- Sunday, January 24 with Heart Symbol -->
+                            <div class="cal-day is-wedding-day" aria-label="January 24 Wedding Day">
+                                <svg class="wedding-heart-svg" viewBox="0 0 36 34" fill="none">
+                                    <path d="M18 31.5C18 31.5 3 21.8 3 11.2C3 6.3 6.8 2.5 11.5 2.5C14.3 2.5 16.8 3.9 18 6.1C19.2 3.9 21.7 2.5 24.5 2.5C29.2 2.5 33 6.3 33 11.2C33 21.8 18 31.5 18 31.5Z"
+                                          fill="#5C0F20"/>
+                                </svg>
+                                <span>24</span>
+                            </div>
+                            <div class="cal-day">25</div>
+                            <div class="cal-day">26</div>
+                            <div class="cal-day">27</div>
+                            <div class="cal-day">28</div>
+                            <div class="cal-day">29</div>
+                            <div class="cal-day">30</div>
+
+                            <div class="cal-day is-sunday">31</div>
+                        </div>
+                    </div>
+
+                    <!-- Live Countdown: Days : Hours : Minutes : Seconds -->
+                    <div class="countdown-section" aria-label="Wedding Countdown">
+                        <p id="countdown-label" class="countdown-label">Counting down to our forever</p>
+
+                        <div class="countdown-timer-row">
+                            <div class="cd-unit-box">
+                                <span id="cd-days" class="cd-number">00</span>
+                                <span class="cd-unit-text">Days</span>
+                            </div>
+                            <span class="cd-colon">:</span>
+                            <div class="cd-unit-box">
+                                <span id="cd-hours" class="cd-number">00</span>
+                                <span class="cd-unit-text">Hours</span>
+                            </div>
+                            <span class="cd-colon">:</span>
+                            <div class="cd-unit-box">
+                                <span id="cd-minutes" class="cd-number">00</span>
+                                <span class="cd-unit-text">Minutes</span>
+                            </div>
+                            <span class="cd-colon">:</span>
+                            <div class="cd-unit-box">
+                                <span id="cd-seconds" class="cd-number">00</span>
+                                <span class="cd-unit-text">Seconds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="cal-footer-note">Sunday • January 24, 2027 • Inshallah</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5 — VENUE & TIME (IVORY CARDS ON ROYAL MAROON SURFACE) -->
+        <section id="fifth-page" aria-label="Wedding and Reception Venue Details">
+            <div class="burgundy-card-surface">
+                <div class="card-hairline-border"></div>
+
+                <div class="venue-page-stage">
+                    <div class="venue-page-header">
+                        <span class="venue-page-eyebrow">Venue &amp; Time</span>
+                    </div>
+
+                    <div class="venue-blocks-wrap">
+                        <!-- Wedding Venue -->
+                        <div class="venue-block">
+                            <span class="venue-kind-label">Wedding</span>
+                            <h3 class="venue-name">Palace Convention Center</h3>
+                            <p class="venue-place-small">Thalayolaparambu</p>
+                            <p class="venue-time-text">11:00 AM</p>
+                            <a
+                                class="venue-map-btn"
+                                href="https://share.google/efvLlmeqXPlYkQhsd"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Location
+                            </a>
+                        </div>
+
+                        <div class="venue-divider-gold"></div>
+
+                        <!-- Reception Venue -->
+                        <div class="venue-block">
+                            <span class="venue-kind-label">Reception</span>
+                            <h3 class="venue-name">Symphony - Kannothu Convention Centre</h3>
+                            <p class="venue-place-small">Changanassery</p>
+                            <p class="venue-time-text">6:30 PM</p>
+                            <a
+                                class="venue-map-btn"
+                                href="https://share.google/Vnd3dbvLHd0LZsRD1"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Location
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="venue-page-footer">Welcome to the Beginning of Our Forever</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let isEnvelopeOpen = false;
+        let transitionTimer = null;
+        let writingTimeouts = [];
+
+        const envelopeStage = document.getElementById('envelope-stage');
+        const scrollFlow = document.getElementById('invitation-scroll-flow');
+
+        const LINE_1_TEXT = 'We are getting married';
+        const LINE_2_TEXT = 'Thanziel';
+        const LINE_3_TEXT = '&';
+        const LINE_4_TEXT = 'Dana';
+        const LINE_5_TEXT = 'January 24, 2027';
+
+        function clearWritingTimers() {
+            writingTimeouts.forEach(id => clearTimeout(id));
+            writingTimeouts = [];
+        }
+
+        function resetLines() {
+            clearWritingTimers();
+            ['line-1', 'line-2', 'line-3', 'line-4', 'line-5'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = '';
+            });
+        }
+
+        function writeLineOneByOne(elementId, text, startDelayMs, charIntervalMs) {
+            const container = document.getElementById(elementId);
+            if (!container) return 0;
+
+            const chars = Array.from(text);
+            chars.forEach((ch, idx) => {
+                const timerId = setTimeout(() => {
+                    const span = document.createElement('span');
+                    span.className = 'written-char';
+                    span.textContent = ch;
+                    container.appendChild(span);
+                }, startDelayMs + idx * charIntervalMs);
+                writingTimeouts.push(timerId);
+            });
+
+            return startDelayMs + chars.length * charIntervalMs;
+        }
+
+        function startSequentialWriting() {
+            resetLines();
+            const t1End = writeLineOneByOne('line-1', LINE_1_TEXT, 180, 60);
+            const t2End = writeLineOneByOne('line-2', LINE_2_TEXT, t1End + 300, 110);
+            const t3End = writeLineOneByOne('line-3', LINE_3_TEXT, t2End + 240, 115);
+            const t4End = writeLineOneByOne('line-4', LINE_4_TEXT, t3End + 240, 110);
+            writeLineOneByOne('line-5', LINE_5_TEXT, t4End + 280, 65);
+        }
+
+        function openEnvelope() {
+            if (isEnvelopeOpen) return;
+            isEnvelopeOpen = true;
+
+            playChime();
+            envelopeStage.classList.add('is-opening');
+
+            clearTimeout(transitionTimer);
+            transitionTimer = setTimeout(() => {
+                scrollFlow.classList.add('is-active');
+                document.body.classList.remove('is-locked');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                envelopeStage.classList.add('is-hidden');
+                startSequentialWriting();
+            }, 680);
+        }
+
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* Live Countdown to January 24, 2027 — stops cleanly at 00:00:00:00 (never negative) */
+        const WEDDING_DATE_MS = new Date('2027-01-24T00:00:00').getTime();
+        let countdownIntervalId = null;
+
+        function updateCountdown() {
+            const now = Date.now();
+            const rawDiff = WEDDING_DATE_MS - now;
+
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-minutes');
+            const sEl = document.getElementById('cd-seconds');
+            const labelEl = document.getElementById('countdown-label');
+
+            if (rawDiff <= 0) {
+                if (dEl) dEl.textContent = '00';
+                if (hEl) hEl.textContent = '00';
+                if (mEl) mEl.textContent = '00';
+                if (sEl) sEl.textContent = '00';
+                if (labelEl) labelEl.textContent = 'The big day has arrived! • Inshallah';
+                if (countdownIntervalId) {
+                    clearInterval(countdownIntervalId);
+                    countdownIntervalId = null;
+                }
+                return;
+            }
+
+            const days = Math.floor(rawDiff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((rawDiff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((rawDiff / (1000 * 60)) % 60);
+            const seconds = Math.floor((rawDiff / 1000) % 60);
+
+            if (dEl) dEl.textContent = String(days).padStart(2, '0');
+            if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+            if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+            if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        countdownIntervalId = setInterval(updateCountdown, 1000);
+
+        function playChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const freqs = [523.25, 659.25, 783.99, 1046.50];
+                freqs.forEach((f, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.08);
+                    gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.03, ctx.currentTime + i * 0.08 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 1.3);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.08);
+                    osc.stop(ctx.currentTime + i * 0.08 + 1.4);
+                });
+            } catch (e) {}
+        }
+    </script>
+</body>
+</html>
