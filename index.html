@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -47,22 +47,27 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+
+        html.no-smooth-scroll {
+            scroll-behavior: auto;
         }
 
         html, body {
             width: 100%;
-            min-height: 100dvh;
+            min-height: 100svh;
             background-color: #1A0308;
             color: var(--ink-black);
             font-family: var(--font-serif);
             -webkit-font-smoothing: antialiased;
             -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         body.is-locked {
             overflow: hidden;
-            height: 100dvh;
+            height: 100svh;
         }
 
         /* =====================================================================
@@ -77,9 +82,9 @@
             justify-content: center;
             padding: 0;
             background: radial-gradient(circle at 50% 45%, #4A0D1B 0%, #2B060E 75%, #190207 100%);
-            perspective: 1400px;
-            transition: opacity 0.8s var(--ease-luxury), visibility 0.8s var(--ease-luxury);
+            transition: opacity 0.65s var(--ease-luxury), visibility 0.65s var(--ease-luxury);
             user-select: none;
+            will-change: opacity;
         }
 
         #envelope-stage.is-hidden {
@@ -91,7 +96,7 @@
         .cover-photo-stage {
             position: relative;
             width: 100%;
-            height: 100dvh;
+            height: 100svh;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -100,7 +105,6 @@
             border-radius: 0;
             border: none;
             box-shadow: none;
-            transition: transform 0.6s var(--ease-luxury);
         }
 
         .cover-letter-img {
@@ -108,15 +112,15 @@
             height: 100%;
             object-fit: cover;
             object-position: 50% 44%;
-            transform: scale(1.06);
+            transform: translateZ(0) scale(1.04);
             display: block;
             transform-origin: center center;
-            transition: transform 0.9s var(--ease-luxury), opacity 0.8s ease;
+            transition: opacity 0.65s ease;
+            will-change: opacity;
         }
 
         #envelope-stage.is-opening .cover-letter-img {
-            transform: scale(1.16);
-            opacity: 0.25;
+            opacity: 0.2;
         }
 
         .wax-seal-hotspot {
@@ -132,15 +136,10 @@
             cursor: pointer;
             outline: none;
             z-index: 10;
-            transition: transform 0.35s var(--ease-luxury), opacity 0.45s ease;
-        }
-
-        .wax-seal-hotspot:active {
-            transform: translate(-50%, -44%) scale(0.96);
+            transition: opacity 0.35s ease;
         }
 
         #envelope-stage.is-opening .wax-seal-hotspot {
-            transform: translate(-50%, -44%) scale(0.88);
             opacity: 0;
         }
 
@@ -164,7 +163,7 @@
            ===================================================================== */
         #second-page {
             width: 100%;
-            min-height: 100dvh;
+            min-height: 100svh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -174,7 +173,7 @@
         .second-page-mobile-card {
             position: relative;
             width: 100%;
-            height: 100dvh;
+            height: 100svh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -192,7 +191,7 @@
             height: 100%;
             object-fit: cover;
             object-position: 64% center;
-            transform: scale(1.06);
+            transform: translateZ(0) scale(1.04);
             z-index: 1;
             pointer-events: none;
         }
@@ -284,15 +283,13 @@
         .written-char {
             display: inline-block;
             opacity: 0;
-            transform: translateY(6px) scale(0.95);
-            animation: letterInkAppear 0.22s var(--ease-luxury) forwards;
+            animation: letterInkFade 0.22s var(--ease-luxury) forwards;
             white-space: pre;
         }
 
-        @keyframes letterInkAppear {
+        @keyframes letterInkFade {
             to {
                 opacity: 1;
-                transform: translateY(0) scale(1);
             }
         }
 
@@ -310,12 +307,12 @@
             letter-spacing: 0.2em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            transition: border-color 0.25s ease, background-color 0.25s ease;
         }
 
         .scroll-next-hint:hover {
-            transform: translateY(2px);
             border-color: var(--gold-champagne);
+            background: rgba(38, 6, 14, 0.88);
         }
 
         /* =====================================================================
@@ -325,7 +322,7 @@
         #fourth-page,
         #fifth-page {
             width: 100%;
-            min-height: 100dvh;
+            min-height: 100svh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -335,7 +332,7 @@
         .burgundy-card-surface {
             position: relative;
             width: 100%;
-            min-height: 100dvh;
+            min-height: 100svh;
             margin: 0 auto;
             overflow: hidden;
             padding: 12px 10px 16px;
@@ -365,7 +362,7 @@
             position: relative;
             width: 100%;
             max-width: 420px;
-            height: min(95dvh, 850px);
+            height: min(94svh, 850px);
             margin: 0 auto;
             display: flex;
             align-items: stretch;
@@ -586,7 +583,7 @@
             z-index: 4;
             width: 100%;
             max-width: 400px;
-            min-height: min(92dvh, 780px);
+            min-height: min(92svh, 780px);
             padding: 34px 18px 28px;
             display: flex;
             flex-direction: column;
@@ -704,18 +701,12 @@
             height: 100%;
             z-index: 1;
             filter: drop-shadow(0 3px 6px rgba(72, 9, 23, 0.32));
-            animation: gentleHeartPulse 2.4s ease-in-out infinite;
         }
 
         .cal-day.is-wedding-day span {
             position: relative;
             z-index: 2;
             transform: translateY(-2px);
-        }
-
-        @keyframes gentleHeartPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.07); }
         }
 
         .countdown-section {
@@ -801,7 +792,7 @@
             width: 100%;
             max-width: 420px;
             height: 100%;
-            min-height: min(92dvh, 800px);
+            min-height: min(92svh, 800px);
             padding: 36px 16px 28px;
             display: flex;
             flex-direction: column;
@@ -906,11 +897,10 @@
             letter-spacing: 0.18em;
             text-transform: uppercase;
             box-shadow: 0 6px 14px rgba(58, 8, 20, 0.28);
-            transition: transform 0.2s ease, opacity 0.2s ease;
+            transition: opacity 0.2s ease;
         }
 
         .venue-map-btn:hover {
-            transform: translateY(-1px);
             opacity: 0.94;
         }
 
@@ -1327,12 +1317,16 @@
 
             clearTimeout(transitionTimer);
             transitionTimer = setTimeout(() => {
+                document.documentElement.classList.add('no-smooth-scroll');
                 scrollFlow.classList.add('is-active');
                 document.body.classList.remove('is-locked');
-                window.scrollTo({ top: 0, behavior: 'instant' });
+                window.scrollTo(0, 0);
+                requestAnimationFrame(() => {
+                    document.documentElement.classList.remove('no-smooth-scroll');
+                });
                 envelopeStage.classList.add('is-hidden');
                 startSequentialWriting();
-            }, 680);
+            }, 620);
         }
 
         function scrollToSection(sectionId) {
