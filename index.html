@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>D &amp; T — Wedding Invitation</title>
 
+    <!-- Preload all invitation images immediately so they are ready before opening -->
+    <link rel="preload" as="image" href="image/cover.png" fetchpriority="high">
+    <link rel="preload" as="image" href="image/second-bg.jpg">
+    <link rel="preload" as="image" href="image/bismillah.png">
+    <link rel="preload" as="image" href="image/date.png">
+    <link rel="preload" as="image" href="image/inshallah.png">
+
     <!-- Google Fonts: Cormorant Garamond, Great Vibes, Pinyon Script, Amiri, Aref Ruqaa, Scheherazade New & Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,6 +414,7 @@
         .bismillah-image {
             width: 100%;
             max-width: 192px;
+            min-height: 64px;
             max-height: 92px;
             object-fit: contain;
             mix-blend-mode: multiply;
@@ -506,6 +514,7 @@
 
         .date-image-slot {
             width: 100%;
+            min-height: 76px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -524,6 +533,7 @@
 
         .inshallah-image-slot {
             width: 100%;
+            min-height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -929,6 +939,8 @@
                 class="cover-letter-img"
                 src="image/cover.png"
                 alt="D & T Wedding Invitation Cover"
+                fetchpriority="high"
+                decoding="sync"
             />
             <button
                 type="button"
@@ -951,6 +963,8 @@
                     class="second-page-bg"
                     src="image/second-bg.jpg"
                     alt="Wedding Background"
+                    loading="eager"
+                    decoding="async"
                 />
                 <div class="second-page-scrim"></div>
 
@@ -1040,6 +1054,9 @@
                                 class="bismillah-image"
                                 src="image/bismillah.png"
                                 alt="Bismillah ir-Rahman ir-Rahim"
+                                loading="eager"
+                                fetchpriority="high"
+                                decoding="async"
                             />
 
                             <div class="bismillah-english-wrap">
@@ -1074,6 +1091,9 @@
                                     class="date-badge-image"
                                     src="image/date.png"
                                     alt="Wedding Date"
+                                    loading="eager"
+                                    fetchpriority="high"
+                                    decoding="async"
                                 />
                             </div>
 
@@ -1082,6 +1102,9 @@
                                     class="inshallah-image"
                                     src="image/inshallah.png"
                                     alt="Inshallah"
+                                    loading="eager"
+                                    fetchpriority="high"
+                                    decoding="async"
                                 />
                             </div>
 
@@ -1255,6 +1278,24 @@
     </main>
 
     <script>
+        /* Preload & decode all invitation images immediately on page load */
+        (function preloadInvitationImages() {
+            const imageUrls = [
+                'image/cover.png',
+                'image/second-bg.jpg',
+                'image/bismillah.png',
+                'image/date.png',
+                'image/inshallah.png'
+            ];
+            imageUrls.forEach(src => {
+                const img = new Image();
+                img.src = src;
+                if (typeof img.decode === 'function') {
+                    img.decode().catch(() => {});
+                }
+            });
+        })();
+
         let isEnvelopeOpen = false;
         let transitionTimer = null;
         let writingTimeouts = [];
