@@ -710,7 +710,31 @@
             width: 100%;
             height: 100%;
             z-index: 1;
+            transform-origin: center center;
+            will-change: transform;
             filter: drop-shadow(0 3px 6px rgba(72, 9, 23, 0.32));
+            animation: heartbeatPulse 1.35s ease-in-out infinite;
+        }
+
+        @keyframes heartbeatPulse {
+            0% {
+                transform: scale(1);
+            }
+            18% {
+                transform: scale(1.16);
+            }
+            34% {
+                transform: scale(0.98);
+            }
+            52% {
+                transform: scale(1.12);
+            }
+            75% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1);
+            }
         }
 
         .cal-day.is-wedding-day span {
@@ -1300,6 +1324,7 @@
         })();
 
         let isEnvelopeOpen = false;
+        let hasPlayedIntroWriting = false;
         let transitionTimer = null;
         let writingTimeouts = [];
 
@@ -1345,12 +1370,37 @@
         }
 
         function startSequentialWriting() {
+            hasPlayedIntroWriting = true;
             resetLines();
             const t1End = writeLineOneByOne('line-1', LINE_1_TEXT, 180, 60);
             const t2End = writeLineOneByOne('line-2', LINE_2_TEXT, t1End + 300, 110);
             const t3End = writeLineOneByOne('line-3', LINE_3_TEXT, t2End + 240, 115);
             const t4End = writeLineOneByOne('line-4', LINE_4_TEXT, t3End + 240, 110);
             writeLineOneByOne('line-5', LINE_5_TEXT, t4End + 280, 65);
+        }
+
+        function renderAllIntroTextInstant() {
+            clearWritingTimers();
+            const entries = [
+                ['line-1', LINE_1_TEXT],
+                ['line-2', LINE_2_TEXT],
+                ['line-3', LINE_3_TEXT],
+                ['line-4', LINE_4_TEXT],
+                ['line-5', LINE_5_TEXT]
+            ];
+            entries.forEach(([id, text]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerHTML = '';
+                Array.from(text).forEach(ch => {
+                    const span = document.createElement('span');
+                    span.className = 'written-char';
+                    span.style.opacity = '1';
+                    span.style.animation = 'none';
+                    span.textContent = ch;
+                    el.appendChild(span);
+                });
+            });
         }
 
         function startBackgroundSong() {
@@ -1363,9 +1413,41 @@
             bgSong.pause();
         }
 
+        function restoreOpenedInvitationState(preserveScrollPosition) {
+            clearTimeout(transitionTimer);
+            isEnvelopeOpen = true;
+            document.documentElement.classList.add('no-smooth-scroll');
+            scrollFlow.classList.add('is-active');
+            document.body.classList.remove('is-locked');
+            envelopeStage.classList.remove('is-opening');
+            envelopeStage.classList.add('is-hidden');
+
+            if (!preserveScrollPosition) {
+                window.scrollTo(0, 0);
+            }
+
+            requestAnimationFrame(() => {
+                document.documentElement.classList.remove('no-smooth-scroll');
+            });
+
+            if (!hasPlayedIntroWriting) {
+                startSequentialWriting();
+            } else {
+                renderAllIntroTextInstant();
+            }
+
+            if (!document.hidden) {
+                startBackgroundSong();
+            }
+        }
+
         function openEnvelope() {
             if (isEnvelopeOpen) return;
             isEnvelopeOpen = true;
+
+            try {
+                history.replaceState({ invitationOpen: true }, '', '#invitation');
+            } catch (e) {}
 
             startBackgroundSong();
             envelopeStage.classList.add('is-opening');
@@ -1383,6 +1465,20 @@
                 startSequentialWriting();
             }, 620);
         }
+
+        /* Keep invitation open when returning via browser Back button or bfcache */
+        window.addEventListener('pageshow', (event) => {
+            const stateOpen = Boolean(history.state && history.state.invitationOpen);
+            if (event.persisted || isEnvelopeOpen || stateOpen || window.location.hash === '#invitation') {
+                restoreOpenedInvitationState(true);
+            }
+        });
+
+        window.addEventListener('popstate', (event) => {
+            if (isEnvelopeOpen || (event.state && event.state.invitationOpen) || window.location.hash === '#invitation') {
+                restoreOpenedInvitationState(true);
+            }
+        });
 
         /* Stop background music when closing or hiding the site */
         window.addEventListener('pagehide', stopBackgroundSong);
